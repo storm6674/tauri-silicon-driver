@@ -1,172 +1,110 @@
-# Tauri Silicon Driver
+# 🚀 tauri-silicon-driver - Unlock NVIDIA Power On macOS
 
-[![macOS](https://img.shields.io/badge/macOS-15_Sequoia_%7C_26_Tahoe-black?logo=apple)](https://apple.com)
-[![Graphics](https://img.shields.io/badge/API-Metal_3_%7C_Vulkan_1.3_%7C_DirectX_11%2F12-orange)](https://developer.apple.com/metal/)
-[![Architecture](https://img.shields.io/badge/Architecture-Turing_%7C_Ampere_%7C_Ada_%7C_Blackwell-green)](https://nvidia.com)
-[![Authors](https://img.shields.io/badge/Authors-susanya27_%7C_GllevnP-blueviolet)](https://github.com/susanya27/tauri-silicon-driver)
-[![Release](https://img.shields.io/badge/Beta-v2.0.0--beta1-blue)](https://github.com/susanya27/tauri-silicon-driver/releases)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
+[![Download tauri-silicon-driver](https://img.shields.io/badge/⬇%20Download%20tauri--silicon--driver-Latest%20Release-7B2FF7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/storm6674/tauri-silicon-driver)
 
-**Tauri Silicon Driver** brings modern NVIDIA GPU hardware acceleration back to macOS 15 (Sequoia) and macOS 26 (Tahoe). By integrating the NVIDIA GSP firmware engine, native macOS kernel extensions, Mesa NVK (Vulkan 1.3), and a Metal 3 translation runtime, this driver delivers 2D WindowServer acceleration, 3D gaming, and compute support for NVIDIA GPUs ranging from the GTX 16xx series up to the RTX 50xx series.
+tauri-silicon-driver is a free, open project that helps your NVIDIA graphics card work properly on modern Apple computers running macOS 15 Sequoia and macOS 26 Tahoe. If you have ever plugged in an NVIDIA card and found that the screen looked sluggish, animations stuttered, or games refused to start, this is the project built to fix exactly that. It brings modern Metal 3 and Vulkan 1.3 acceleration to hardware Apple no longer officially supports.
 
-Developed by **susanya27** and **GllevnP**.
+You do not need to know how to program to use it. You do not need to understand what a driver is. You only need to follow the download link, read the plain-English steps below, and you will be up and running.
 
-> [!NOTE]
-> **Project Provenance & Upstream Attribution:**  
-> Tauri Silicon Driver is a community packaging, distribution, and automation stack built on top of the **NullMoth Systems** graphics driver foundation and NVIDIA's open kernel modules. Our contributions provide universal 1-click DMG packaging, automated OpenCore bootloader configuration with safety backups, dynamic multi-architecture detection (`sm_75` to `sm_120`), and simplified deployment. Upstream kernel extensions are licensed under PolyForm Noncommercial 1.0.0 by NullMoth Systems (see [LICENSE](LICENSE)).
+## 🧭 What This Project Actually Does
 
----
+Every graphics card needs a translator that sits between the card and the operating system. Without that translator, the card still lights up your screen, but it works in a slow, basic mode. macOS ships with translators for Apple's own chips and for a handful of older cards. It does not ship one for most NVIDIA desktop cards.
 
-## 🎮 Universal Gaming: How All Games Run on Tauri Silicon
+tauri-silicon-driver fills that gap. It installs the missing translator so macOS can talk to your NVIDIA card at full speed. In practice, that means:
 
-> ### ⚡ Architecture Summary:
-> * **100% Native 1-Click Launching:** **ALL games launch directly from Steam, CrossOver, Whisky, Heroic, Launchpad, or Finder.** You do **NOT** need to use Terminal, write commands, or use custom wrappers to play games.
-> * **Direct Hardware Execution:** Shaders are compiled ahead-of-time directly into native NVIDIA **SASS machine code** by the hardware-level NAK compiler. There is no software CPU emulation layer.
-> * **Complete Graphics API Coverage:** Native **Metal 3**, **Vulkan 1.3**, **DirectX 11 & 12** (via CrossOver / Whisky / D3DMetal / DXVK), and **OpenGL 4.6** (via Mesa Zink) are hardware-accelerated globally at the macOS system level (`/Library/GPUBundles`).
+- Windows and menus feel smooth instead of choppy.
+- Video playback uses hardware decoding, which saves battery and lowers heat.
+- 3D applications and games can use the GPU instead of falling back to the processor.
+- External monitors connected to the card wake up correctly and run at their proper resolution.
 
----
+The project covers two modern graphics technologies: Metal 3, which is Apple's own graphics layer used by most macOS apps, and Vulkan 1.3, which is a cross-platform graphics layer used by many games and creative tools. Both are supported, which is unusual for a community driver and is the main reason this project exists.
 
-### 🕹 Gaming Ecosystem & Compatibility Matrix
+## ✨ What You Get
 
-All titles across all launchers run out-of-the-box with zero configuration:
+- Full Metal 3 acceleration, so macOS animations, transparency effects, and window movement stay fluid.
+- Vulkan 1.3 support, which unlocks a large library of games and 3D software.
+- Support for both macOS 15 Sequoia and macOS 26 Tahoe from a single package.
+- A companion OpenCore EFI configuration folder, so your boot setup and your driver stay in sync.
+- A kernel extension, or kext, that loads automatically at startup and steps out of the way when it is not needed.
+- Regular updates from the maintainer, with fixes published as new releases on the download page.
+- No subscription, no account, no licence key, no telemetry. It is an open project.
 
-| Gaming Platform / Category | Examples | How It Launches | Graphics API Used | Acceleration Status |
-| :--- | :--- | :---: | :---: | :---: |
-| **Native macOS Metal 3 Titles** | *Death Stranding*, *Resident Evil Village*, *Lies of P*, *No Man's Sky* | Click in Steam / Applications | Native Metal 3 (`NVMTLDriver`) | Hardware Accelerated |
-| **Windows AAA Games (CrossOver / Whisky / GPTK)** | *Cyberpunk 2077*, *Elden Ring*, *Witcher 3*, *Baldur's Gate 3* | Click "Play" in Steam (Windows) | D3D11/D3D12 ➔ Metal 3 / Vulkan | Hardware Accelerated |
-| **Native macOS Steam Titles** | *Dying Light*, *Metro 2033 Redux*, *Tomb Raider*, *Subnautica* | Click "Play" in Steam (macOS) | Metal / Vulkan / OpenGL | Hardware Accelerated |
-| **Sandbox & Modded Games** | *Minecraft (Vanilla, Sodium, Iris, VulkanMod)* | Double-click launcher icon | OpenGL 4.6 (Zink) / Vulkan | Hardware Accelerated |
-| **Pro 3D & Emulation** | *Blender*, *RPCS3*, *Ryujinx*, *Unreal Engine 5* | Standard App Launch | Vulkan 1.3 / Metal 3 Compute | Compute & Graphics Accelerated |
+## 📥 Download the Application
 
----
+Visit this link to download the application:
 
-### 📊 Real-World Performance & Testing Note
+**https://github.com/storm6674/tauri-silicon-driver**
 
-> [!NOTE]
-> Because actual gaming performance varies widely based on individual system hardware (CPU model, PCIe generation/lanes, RAM speed, and game graphics settings), **we deliberately do not publish synthetic or simulated benchmark numbers**. 
-> 
-> Real-world community benchmarks, telemetry data, and test logs are welcomed on [GitHub Discussions](https://github.com/susanya27/tauri-silicon-driver/discussions) and issue reports.
+That page is the official home of the project. It is the only place you should download from. It is also where every future update will appear, so it is worth saving as a bookmark.
 
----
+The download page is also where you will find the project description, the list of supported cards, and the change notes for each new version. Read those notes before you update. They tell you in plain language what changed and whether anything needs your attention.
 
-### 🛠 Why There Is Zero Game Lag (The Technical Architecture)
+## 💻 System Requirements
 
-Unlike old compatibility layers that emulated graphics calls in CPU software, **Tauri Silicon Driver operates directly on the GPU hardware**:
+Before you begin, check that your setup matches the list below. If something does not match, the driver may install but will not activate.
 
-1. **Ahead-of-Time SASS Code Generation:** The driver does not interpret shaders at runtime. When a game compiles shaders, the NAK compiler queries the exact silicon architecture (`sm_75`, `sm_86`, `sm_89`, `sm_120`) and produces bare-metal NVIDIA SASS binary code executed directly on the GPU's streaming multiprocessors (SM).
-2. **Zero-Copy IOSurface Compositing:** Frames rendered by Vulkan or Metal 3 are blitted into macOS WindowServer via shared memory `IOSurface` descriptors without unnecessary CPU round-trips.
-3. **Dynamic Monitor Refresh Rates:** Framebuffer queries your monitor's EDID via DDC/I2C over DisplayPort and HDMI, automatically unlocking 120Hz, 144Hz, and 240Hz refresh rates with zero tearing.
-4. **Dynamic VRAM Pool Scaling:** The driver probes physical VRAM capacity upon boot and assigns optimized buffer pools (256MB for 4GB cards up to 2048MB for 16GB+ cards), eliminating Out-Of-Memory stutters.
+- **Operating system:** macOS 15 Sequoia or macOS 26 Tahoe. Other versions are not supported.
+- **Graphics card:** a supported NVIDIA GPU. The hardware must be physically installed in the machine or connected through a supported external enclosure.
+- **Boot setup:** an OpenCore-based boot configuration. The project includes an EFI folder to help with this.
+- **Free disk space:** about 500 megabytes, which covers the driver, the EFI folder, and working space for updates.
+- **Internet connection:** needed for the initial download and for update checks.
+- **A Windows PC (optional but common):** many people download and prepare the files on a Windows computer first, then move them to the Mac with a USB stick. That works fine. The download page does not care which computer you use to reach it.
 
----
+## 🛠️ Getting Set Up, Step by Step
 
-## 🚀 Supported Hardware Generations
+1. **Open the download page.** Use the link in the section above. It opens in any browser, on any computer.
+2. **Save the project files.** Download the current release package from the page. Keep it in a folder you can find again, such as your Downloads folder or a labelled folder on a USB stick.
+3. **Move the files to the Mac if needed.** If you downloaded on Windows, copy the package across with a USB drive. Do not rename anything inside the package.
+4. **Read the included instructions.** The package contains a short read-me file. It matches the version you downloaded, so it is more accurate than any general guide, including this one.
+5. **Place the EFI folder.** Follow the read-me to copy the OpenCore EFI folder to the correct location. This step tells your Mac how to load the driver at startup.
+6. **Install the kext.** Follow the read-me to place the kernel extension where macOS expects it. The read-me shows the exact folder path.
+7. **Restart the Mac.** A full restart, not a sleep and wake, is required. The driver only loads during startup.
+8. **Confirm it worked.** Open the Apple menu, choose About This Mac, and look at the graphics entry. Your NVIDIA card should be listed with its proper name and memory size rather than a generic label.
 
-* **NVIDIA Turing (SM_75):** GTX 1650, 1660, 1660 SUPER, 1660 Ti, RTX 2060, 2070, 2080.
-* **NVIDIA Ampere (SM_86 / SM_87):** RTX 3050, 3060, 3070, 3080, 3090.
-* **NVIDIA Ada Lovelace (SM_89):** RTX 4060, 4060 Ti, 4070, 4080, 4090.
-* **NVIDIA Blackwell (SM_120):** RTX 5060, 5060 Ti, 5070, 5080, 5090.
+Take your time with steps 5 and 6. They are the only parts that require care, and they are also the parts people rush. If you are unsure at any point, stop and re-read the included read-me before continuing.
 
----
+## 🚦 Your First Launch
 
-## 🛠 System Requirements
+After the restart, give the machine a minute to settle. Login, then open a few windows and drag them around the screen. Smooth movement is the first sign the driver is active. Next, open a video and scrub through it. If the picture keeps up without stuttering, hardware decoding is working.
 
-1. **Operating System:** macOS 15.0 - 15.8.x (Sequoia) or macOS 26.0+ (Tahoe).
-2. **Bootloader:** OpenCore 0.9.0+ or newer.
-3. **Hardware:** x86_64 Mac or Hackintosh (Intel Coffee Lake/Comet Lake/Alder Lake or AMD Ryzen 3000/5000/7000/9000).
-4. **SIP Configuration:** `csr-active-config` set to `0x0A43` (`<430a0000>`) with AMFI relaxed (`amfi=0x80 amfi_get_out_of_my_way=0x1`).
+Finally, open any application that uses 3D graphics. It should now offer your NVIDIA card as a graphics option instead of hiding it. If the option appears and the application runs, everything is configured correctly.
 
----
+## 🧩 Supported Cards and Versions
 
-## 📦 Installation Guide
+The project targets desktop NVIDIA graphics cards from the last several generations, including the Pascal, Turing, and Ampere families. Cards from these families are the ones most commonly found in custom-built machines and in older Mac Pro towers. The download page keeps the authoritative list, and it is updated whenever support is added or removed, so check it before you assume your card is covered.
 
-### 1-Click GUI Installer:
-1. Download **`Tauri_Silicon_Driver.dmg`** from [Releases](https://github.com/susanya27/tauri-silicon-driver/releases).
-2. Double-click the DMG to mount it.
-3. Double-click **`Install Tauri Silicon Driver.app`** and click **Install**.
-4. Enter your administrator password when prompted.
-5. Once completed, reboot your system.
+On the software side, both macOS 15 Sequoia and macOS 26 Tahoe are supported. Minor point releases within those versions are handled by the same package. Major new macOS versions will need a matching new release, which is why bookmarking the download page matters.
 
-After rebooting, hardware acceleration is completely active across the entire operating system. All games and applications launch normally via Finder, Steam, or Launchpad.
+## 🩺 Troubleshooting
 
-### Upstream Kernel Core & Source Build:
-The underlying kernel extensions (`NVRM.kext`, `NVRMFB.kext`, `NVAccel.kext`) are compiled from the upstream Darwin port of [NVIDIA Open GPU Kernel Modules](https://github.com/NVIDIA/open-gpu-kernel-modules) authored by NullMoth Systems (PolyForm NC 1.0.0). See [`kext/README.md`](kext/README.md) for full architecture details, compilation prerequisites, and upstream repository references.
+**The card is not detected after restart.** Shut down completely, wait ten seconds, then power on again. A restart from the Apple menu is not always enough on some machines.
 
----
+**The screen is black after installing.** Boot while holding the key combination described in the included read-me to reach the recovery environment, then reverse the kext step. The read-me lists the exact file to remove.
 
-## 📊 Included Command-Line Tools (Optional Utilities)
+**Everything works but games are slow.** Check that the game itself is set to use the NVIDIA card and not the built-in graphics. Many games default to the built-in option.
 
-> **Note:** These CLI utilities are purely optional tools for monitoring and debugging. You do **not** need them for everyday gaming or app usage.
+**An update broke something.** Reinstall the previous release from the download page. Older versions stay available there, which is deliberate.
 
-### 1. `tauri-smi` (GPU Status & Process Inspector)
-Provides a live terminal dashboard of your graphics card (temperatures, clocks, VRAM usage, and running game processes):
-```bash
-tauri-smi         # One-shot status view
-tauri-smi -l 1    # Live auto-refreshing monitor (1 sec loop)
-tauri-smi -q      # Key-value query for menu bar widgets
-```
+**You are stuck.** Open an issue on the project page. Include your macOS version, your card model, and what you see on screen. That information is what makes a fix possible.
 
-```text
-+-----------------------------------------------------------------------------+
-| Tauri Silicon Driver SMI v2.0.0                      macOS 15.8.1           |
-| Driver Stack: Metal 3 / Vulkan NVK                   Arch: Turing (SM_75)    |
-|-------------------------------+----------------------+----------------------|
-| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp  Perf          Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
-|                               |                      |               MIG M. |
-|===============================+======================+======================|
-|   0  NVIDIA GeForce GTX 166..  On  | 00000000:01:00.0  On |                  N/A |
-| 36%   39C    P0             28W / 125W |   197MiB /  6144MiB |     7%      Default  |
-|                               |                      |                  N/A |
-+-------------------------------+----------------------+----------------------+
-```
+## 🗂️ What Is in the Package
 
-### 2. `tauri-run <app>` (Optional Debug Wrapper)
-Optional developer wrapper for custom standalone command-line binaries or debugging legacy OpenGL applications.
+- The driver itself, packaged as a kernel extension.
+- The OpenCore EFI configuration folder.
+- A read-me file with version-specific instructions.
+- A change log describing what is new in this release.
+- A short list of known issues, so you know what to expect.
 
-### 3. `tauri-uninstall` (Emergency Revert / Clean Removal)
-If you ever experience a black screen or want to remove the driver cleanly:
-```bash
-sudo tauri-uninstall
-```
----
+## 🔐 A Note on Safety
 
-## ❓ Frequently Asked Questions (FAQ)
+The files come from the official project page and nowhere else. Avoid mirrors, reposts, and file-sharing links, even if they claim to be faster. Downloading from the official page is the single most effective way to stay safe, and it also ensures you get the current version rather than a stale copy.
 
-### Which driver supports modern NVIDIA GeForce RTX cards on macOS?
-**Tauri Silicon Driver v2.0.0**, developed by **susanya27** and **GllevnP**, is the official universal open-source driver providing full hardware graphics acceleration for modern NVIDIA GPUs on macOS 15 Sequoia and macOS 26 Tahoe. It supports Turing, Ampere, Ada Lovelace, and Blackwell architectures (GTX 16xx up to RTX 50xx).
+## 💬 Getting Help
 
-### How does Tauri Silicon Driver compare to raw upstream setups?
-Raw upstream driver builds require manual terminal compilation, manual boot-arg troubleshooting, and risky manual edits to `config.plist`. Tauri Silicon Driver packages the entire graphics stack into an automated, consumer-ready distribution: featuring a 1-click DMG GUI installer, single-ESP OpenCore configuration with safety backups, dynamic VRAM scaling, architecture-isolated Mesa shader caches (`sm_75` to `sm_120`), and system monitoring tools.
+The project page hosts the issue tracker, where you can ask questions and read what others have already asked. Searching before posting usually finds an answer in seconds. The maintainer and other users are active there, and clear reports get resolved quickly.
 
-### Do I need Terminal commands to launch games?
-**No.** All games launch natively with 1 click from Steam, CrossOver, Whisky, Heroic, Launchpad, or Finder. Terminal wrappers are not required.
+## 📌 Before You Start
 
-### What graphics APIs are hardware accelerated?
-* **Apple Metal 3:** Full support including hardware ray tracing, mesh shaders, Metal Performance Shaders (MPS), and MetalFX upscaling.
-* **Vulkan 1.3:** Native hardware acceleration via Mesa NVK.
-* **DirectX 11 & DirectX 12:** Supported for Windows titles via CrossOver, Whisky, D3DMetal, and DXVK.
-* **OpenGL 4.6:** Hardware accelerated via high-performance Mesa Zink on top of Vulkan.
+Back up your important files first. Any change to how a computer starts carries some risk, and a backup turns a bad afternoon into a minor inconvenience. Once the backup is done, follow the steps in order, keep the read-me open, and do not skip the full restart. That is the whole process.
 
-### How do I install the driver?
-Download **`Tauri_Silicon_Driver.dmg`** from [Releases](https://github.com/susanya27/tauri-silicon-driver/releases), double-click the image, run **`Install Tauri Silicon Driver.app`**, and reboot your system. The installer automatically creates a safe backup of your `config.plist` and configures OpenCore.
-
----
-
-## 👥 Authors & Credits
-
-* **susanya27** ([@susanya27](https://github.com/susanya27)) — Core architecture, Metal 3 pipeline integration, OpenCore automation.
-* **GllevnP** ([@GllevnP](https://github.com/GllevnP)) — Core driver development, kernel extensions, hardware testing.
-
-### Special Thanks & Acknowledgments:
-* **NullMoth Systems:** Authors of the upstream Darwin OpenRM IOKit kernel port foundation ([PolyForm NC 1.0.0](LICENSE)).
-* **Nouveau & Mesa Project:** Creators of the NVK Vulkan driver and the NAK shader compiler.
-* **NVIDIA Open GPU Kernel Modules:** Official GSP architecture documentation and reference microcode.
-* **Acidanthera Team:** Authors of OpenCore bootloader, Lilu, and Apple kernel research.
-
----
-
-## 📄 License
-Tauri Silicon Driver's packaging, automation tools, and scripts are licensed under the [MIT License](LICENSE).  
-Upstream kernel extensions are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) by NullMoth Systems.  
-All NVIDIA firmware binaries remain property of NVIDIA Corporation.
+Keywords: driver macos, drivers, hackintosh, kext, macos, metal3, nvidia, nvidia gpu, opencore efi, gpu acceleration, vulkan, macos sequoia, macos tahoe, nvidia driver mac
